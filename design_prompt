@@ -1,0 +1,563 @@
+Design a professional desktop web application for a V1 “Clinical Trial Enrichment + Feasibility Dashboard.”
+
+The product is for clinical trial specialists, translational researchers, clinical operations leads, medical directors, and biostatisticians. It helps them design eligibility criteria, tune a prognostic enrichment threshold, and assess whether the resulting cohort is scientifically useful, operationally feasible, and sufficiently representative.
+
+This is NOT a patient-facing app and NOT a mobile design. It should look like enterprise software used in pharma / clinical research / healthcare analytics: clean, confident, highly legible, with strong information hierarchy and rigorous data visualization.
+
+==================================================
+PRIMARY PRODUCT GOAL
+==================================================
+
+Create a single unified workspace for:
+1. protocol criteria builder
+2. risk-threshold tuning
+3. enriched cohort summary
+4. event-rate uplift analysis
+5. accrual feasibility
+6. representativeness / diversity / generalizability review
+7. endpoint feasibility cards
+
+The interface should help users answer:
+- Can I find enough eligible patients?
+- Does enrichment materially improve endpoint yield?
+- What is the tradeoff between stricter threshold vs. remaining sample size?
+- Will this cohort enroll in time?
+- Does the enriched cohort remain representative of the intended study population?
+- Are the chosen endpoints feasible and informative?
+
+==================================================
+DESIGN STYLE
+==================================================
+
+Overall look:
+- premium B2B clinical analytics product
+- trustworthy, polished, modern, quiet
+- minimal but not sparse
+- should feel suitable for sponsor/CRO/internal governance review
+- visually precise rather than flashy
+
+Avoid:
+- bright startup gradients
+- playful illustrations
+- oversized cards with too much empty space
+- consumer wellness aesthetics
+- overly futuristic “AI magic” visuals
+- cluttered dashboards with too many competing colors
+
+Use:
+- neutral base palette (white / cool gray / slate)
+- one restrained primary accent (deep blue or teal)
+- one alert color for warnings
+- one success color for favorable feasibility
+- one compare color for “baseline vs enriched” overlays
+- subtle borders, soft shadows, rounded corners
+- dense but readable layout
+- accessible typography with excellent table readability
+
+Typography:
+- strong typographic hierarchy
+- compact dashboard text sizing
+- clear section headings
+- tabular numerals for metrics
+- labels must be readable at a glance
+
+==================================================
+PAGE STRUCTURE
+==================================================
+
+Design a desktop web app with:
+- persistent top header
+- left navigation rail
+- main content canvas
+- optional right-side detail drawer / inspector
+
+Top header:
+- product name: “Trial Enrichment Workspace”
+- study selector
+- cohort / protocol version selector
+- save status
+- export/share button
+- run analysis button
+- user avatar/menu
+
+Left navigation:
+- Overview
+- Eligibility Builder
+- Enrichment Tuning
+- Cohort Profile
+- Endpoint Feasibility
+- Accrual & Sites
+- Comparison
+- Audit Log / Assumptions
+
+Main canvas:
+- highly modular, card-and-panel based
+- supports side-by-side comparisons
+- supports expandable sections
+- should feel like a workspace rather than a static dashboard
+
+Right drawer:
+- details on selected criterion, endpoint, metric definition, or chart segment
+- show data provenance / notes / assumptions / confidence
+
+==================================================
+HOME / OVERVIEW PAGE
+==================================================
+
+Create a strong Overview page that summarizes the study design status.
+
+Top section: Study snapshot
+- trial indication
+- phase
+- intended population
+- primary endpoint
+- selected enrichment strategy
+- current threshold
+- last analysis timestamp
+
+Top KPI row:
+- Estimated eligible N
+- Enriched eligible N
+- Event rate (baseline)
+- Event rate (enriched)
+- Uplift %
+- Median time to event
+- Estimated monthly accrual
+- Generalizability score
+
+These KPIs should be visually crisp and easy to compare.
+
+Main middle layout:
+Left: eligibility funnel visualization
+Center: event-rate uplift chart
+Right: accrual feasibility card + endpoint feasibility summary
+
+Bottom section:
+- representativeness overview
+- diversity breakdown
+- cohort comparison table
+- assumptions / caveats strip
+
+==================================================
+ELIGIBILITY BUILDER PAGE
+==================================================
+
+This page should feel like a protocol design workbench.
+
+Layout:
+Left column: rule library / data domain browser
+Center: criteria builder canvas
+Right column: live impact summary
+
+Rule library categories:
+- demographics
+- diagnosis history
+- procedures
+- medications
+- labs / biomarkers
+- utilization history
+- prior cancer history
+- comorbidities
+- temporal constraints
+- note-derived phenotypes / inferred variables
+
+Criteria builder:
+- separate Inclusion Criteria and Exclusion Criteria
+- drag-and-drop or add-rule interaction
+- each rule shown as a compact logic card
+- each card includes:
+  - criterion title
+  - human-readable description
+  - data source
+  - time window
+  - editable parameters
+  - confidence / computability indicator
+  - estimated attrition impact
+- support nested AND / OR logic groups
+- support temporal qualifiers like:
+  - within last 12 months
+  - no prior diagnosis before index
+  - at least 2 encounters
+  - lab threshold within lookback period
+
+Live impact summary:
+- total candidate N
+- eligible N after each rule
+- top screen-failure contributors
+- data missingness risk
+- chart showing attrition by criterion
+
+Need visual clarity for logical complexity:
+- use compact chips, grouping containers, indentation, and logic separators
+- make it easy to understand protocol complexity
+
+==================================================
+ENRICHMENT TUNING PAGE
+==================================================
+
+This is the core page for threshold optimization.
+
+Main purpose:
+Let users adjust the model risk threshold and immediately see tradeoffs.
+
+Primary visualization:
+- interactive threshold-performance tradeoff chart
+- x-axis = risk threshold percentile or score
+- y-axes or coordinated linked plots for:
+  - eligible N
+  - event rate
+  - uplift vs baseline
+  - monthly accrual estimate
+  - representativeness drift
+
+Use linked visualizations instead of one overloaded chart.
+
+Recommended layout:
+Top controls:
+- threshold slider
+- percentile toggle
+- subgroup filter
+- baseline vs enriched toggle
+- endpoint selector
+
+Main charts:
+1. Threshold vs eligible cohort size
+2. Threshold vs event rate / uplift
+3. Threshold vs accrual time
+4. Threshold vs representativeness drift
+
+Beside charts:
+- “recommended threshold” panel
+- rationale text
+- warnings if threshold is too restrictive
+- warnings if diversity/generalizability drops sharply
+
+Add a scenario comparison mode:
+- compare threshold A vs threshold B
+- side-by-side metric cards
+- show what is gained and lost
+
+==================================================
+COHORT PROFILE PAGE
+==================================================
+
+This page should answer: who are these selected patients?
+
+Sections:
+1. Demographic composition
+2. Clinical composition
+3. Disease severity / utilization profile
+4. Geography / site distribution
+5. Data completeness
+6. Baseline outcome risk summary
+
+Visualizations:
+- age histogram
+- sex/gender distribution
+- race/ethnicity stacked bars
+- payer / site type / region maps or ranked bars
+- comorbidity prevalence heatmap
+- top medications / top labs / top diagnoses table
+- baseline timeline distribution
+- note-derived phenotype prevalence where available
+
+Must support:
+- baseline vs enriched comparison
+- subgroup stratification
+- hover interactions for exact numbers
+- confidence or missingness indicators where needed
+
+Design principle:
+The page should feel like a clinical + operational cohort portrait, not a generic BI dashboard.
+
+==================================================
+EVENT-RATE UPLIFT SECTION
+==================================================
+
+This can live on Overview and Comparison pages, and be expandable.
+
+Need to show:
+- baseline event rate
+- enriched event rate
+- absolute uplift
+- relative uplift
+- time-to-event shift
+- event yield per 100 or 1000 screened patients
+
+Best visuals:
+- paired bars for baseline vs enriched
+- uplift callout chip
+- Kaplan-Meier-style or cumulative incidence style simplified curve if appropriate
+- compact annotation explaining practical implication:
+  “At current threshold, event density increases by X%, while retaining Y patients.”
+
+Avoid overcomplicated survival plots unless they are very clean.
+
+==================================================
+ACCRUAL & SITES PAGE
+==================================================
+
+This page should answer: can we actually enroll this study?
+
+Show:
+- estimated monthly accrual
+- time to enroll target N
+- site concentration
+- number of sites contributing eligible patients
+- top sites by yield
+- geographic distribution
+- referral/encounter volume proxy
+- screen-fail burden estimate
+
+Visualizations:
+- accrual over time curve
+- ranked site yield bar chart
+- map or region tiles
+- waterfall chart for screen-fail burden
+- concentration chart showing dependence on top sites
+
+Important:
+The UI should make clear if the cohort is feasible statistically but fragile operationally.
+
+==================================================
+REPRESENTATIVENESS / DIVERSITY / GENERALIZABILITY PAGE
+==================================================
+
+This page is essential.
+
+Goal:
+Show whether enrichment narrows the cohort too much or introduces bias.
+
+Need clear sections:
+1. baseline study-eligible vs enriched cohort comparison
+2. subgroup retention analysis
+3. representativeness drift
+4. diversity review
+5. transportability / generalizability warnings
+
+Metrics to show:
+- subgroup proportions before vs after enrichment
+- retention by subgroup
+- standardized differences or simplified drift score
+- underrepresented subgroup alerts
+- comorbidity spectrum narrowing
+- site/geography narrowing
+
+Visualizations:
+- mirrored bars or slope charts for subgroup proportion changes
+- retention heatmap by subgroup
+- drift score cards
+- traffic-light warnings
+- concise plain-language interpretation panel
+
+This page should be visually calm and legible, because it may be used in governance and fairness review discussions.
+
+==================================================
+ENDPOINT FEASIBILITY PAGE
+==================================================
+
+Create endpoint feasibility cards for each endpoint candidate.
+
+Each endpoint card should include:
+- endpoint name
+- primary / secondary / exploratory tag
+- endpoint type (clinical outcome / surrogate / operational)
+- estimated event rate
+- median time to readout
+- ascertainment confidence
+- data completeness
+- likely sample size implications
+- likely follow-up burden
+- whether enrichment materially improves this endpoint
+
+Provide example endpoint cards such as:
+- incidence of target cancer within 3 years
+- incidence of advanced-stage disease
+- cancer-specific mortality
+- time to confirmed diagnosis
+- biopsy / workup burden
+- interval cancer rate
+- false-positive workup burden
+
+Page layout:
+- card grid at top
+- detailed comparison table below
+- endpoint ranking strip
+- endpoint-specific feasibility explanation panel
+
+Need:
+- easy comparison of multiple candidate endpoints
+- one selected primary endpoint pinned at the top
+- caution states for endpoints with weak ascertainment or very low event rate
+
+==================================================
+COMPARISON PAGE
+==================================================
+
+Design a comparison workspace where users can compare:
+- baseline population
+- protocol-eligible cohort
+- enriched cohort
+- alternate threshold cohort
+- optional subgroup cohort
+
+Use:
+- side-by-side summary cards
+- compact comparison table
+- mini trend charts
+- annotation column with “gain / loss / concern”
+
+This page is important for decision meetings.
+
+==================================================
+VISUALIZATION RULES
+==================================================
+
+Use high-quality, executive-ready visualizations.
+All charts must be clean, minimal, and annotation-friendly.
+
+Preferred charts:
+- funnels
+- paired bars
+- stacked bars
+- slope charts
+- histograms
+- line charts
+- dot plots
+- heatmaps
+- compact tables with in-cell bars
+- waterfall charts
+- cumulative incidence style curves if simple and readable
+
+Avoid:
+- 3D charts
+- pie charts unless very small and obvious
+- radar charts
+- decorative chartjunk
+- overloaded dual-axis charts unless carefully designed
+
+Every chart should support:
+- tooltip with exact values
+- downloadable image/data
+- clear legend
+- clinical interpretation sentence
+- baseline vs enriched comparison when relevant
+
+==================================================
+TABLE DESIGN
+==================================================
+
+Tables are important in this product.
+
+Need table patterns for:
+- eligibility rules
+- endpoint comparison
+- subgroup retention
+- site yield
+- top screen-failure drivers
+
+Use:
+- sticky headers
+- compact row height
+- sortable columns
+- subtle zebra striping or row dividers
+- numeric alignment
+- sparklines / in-cell bars where helpful
+- expandable detail rows
+
+==================================================
+INTERACTION DESIGN
+==================================================
+
+Key interactions:
+- adjusting threshold updates linked charts
+- adding/removing criterion updates eligibility funnel
+- selecting subgroup filters all relevant panels
+- clicking any metric opens right-side drawer with explanation and assumptions
+- comparison mode can pin two scenarios
+- save scenario / label scenario / export review summary
+
+Need microcopy:
+- plain-language helper text under complex metrics
+- short confidence statements
+- clinical-trial-appropriate terminology
+- avoid AI hype language
+
+==================================================
+TRUST / GOVERNANCE UI
+==================================================
+
+This is important:
+the interface should feel auditable and decision-ready.
+
+Include:
+- assumptions panel
+- provenance tags
+- model version
+- data refresh timestamp
+- confidence / missingness labels
+- warnings for small-N subgroups
+- note when metrics are approximate / simulated
+
+Potential audit sidebar fields:
+- cohort definition version
+- risk model version
+- endpoint definition source
+- last computation date
+- important caveats
+
+==================================================
+STATES TO DESIGN
+==================================================
+
+Please design all of the following:
+1. ideal populated dashboard
+2. sparse-data state
+3. empty state for no cohort selected
+4. warning state when threshold is too restrictive
+5. loading / recomputing state
+6. comparison mode state
+7. export / presentation-ready state
+
+==================================================
+OUTPUTS NEEDED
+==================================================
+
+Please generate:
+1. information architecture
+2. user flow
+3. annotated wireframe
+4. high-fidelity desktop UI mockups
+5. design system tokens (type, spacing, color, components)
+6. reusable component inventory
+7. visualization specifications
+8. sample realistic placeholder data
+9. interaction notes for engineering handoff
+
+==================================================
+QUALITY BAR
+==================================================
+
+The final design should look like it belongs in a professional clinical development workflow and should be believable as a product used by sponsors, CROs, or academic trial-operations teams.
+
+It should balance:
+- scientific seriousness
+- operational clarity
+- visual elegance
+- comparison-driven decision support
+
+Think:
+protocol builder + cohort analytics + trial feasibility + governance-ready review
+in one cohesive desktop web workspace.
+
+
+Art direction:
+Design this like a modern, premium clinical analytics platform used in sponsor governance meetings. The visual tone should be credible, restrained, dense, and elegant. Prioritize readability, comparison, and trust. Use subtle enterprise polish, not startup theatrics. Charts should look publication-adjacent, with clear labels and restrained color. The UI should feel comfortable to a medical director, biostatistician, and trial operations lead at the same time.
+
+Borrow interaction patterns from cohort discovery, trial matching, and protocol planning tools:
+- cohort counts and summary statistics
+- protocol/criteria builder workflows
+- patient pre-screening style summary panels
+- unified scenario-comparison workspace
+- contextual guidance for complex study design choices
+Do not copy any single product visually; synthesize the best patterns into a new product.

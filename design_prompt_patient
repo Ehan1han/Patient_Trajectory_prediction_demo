@@ -1,0 +1,801 @@
+Design a professional desktop web application workspace called:
+
+PATIENT AUDIT STUDIO
+
+This is a separate workbench/tab from the cohort-level Trial Enrichment Workspace.
+It is NOT a mobile app.
+It is NOT patient-facing.
+It is an expert clinical/research interface for reviewing one patient in depth.
+
+Primary users:
+- clinicians
+- translational researchers
+- clinical investigators
+- medical directors
+- trial design specialists
+- model auditors / research scientists
+
+The purpose of this workspace is to allow expert users to:
+1. retrieve an individual patient
+2. review the patient’s historical medical trajectory and demographics
+3. audit model-generated future trajectories for that patient
+4. inspect risky future conditions, incidence probability, and time-to-event estimates
+5. directly inspect full simulated future trajectories that produce a target event
+6. run counterfactual simulations by editing a patient trajectory from a chosen point onward
+7. compare original vs mutated futures in a rigorous, interpretable way
+
+==================================================
+CORE PRODUCT CONCEPT
+==================================================
+
+This is NOT a cohort dashboard.
+This is a PATIENT-LEVEL AUDIT AND SIMULATION WORKBENCH.
+
+It should feel like:
+- a clinical chart review interface
+- a longitudinal timeline viewer
+- a future trajectory inspection console
+- a counterfactual simulation lab
+all in one coherent desktop workspace
+
+The workspace should help answer:
+
+- Who is this patient?
+- What is their historical medical story?
+- Why is this patient relevant to the cohort or trial?
+- What future conditions appear most likely for this patient?
+- How soon might those conditions occur?
+- Which simulated futures lead to a target condition?
+- Are there multiple distinct future pathways?
+- What changes if I alter the patient trajectory from a chosen point onward?
+- Which outcomes become more or less likely after the mutation?
+
+==================================================
+DESIGN PRINCIPLES
+==================================================
+
+The interface should feel:
+- clinically credible
+- highly legible
+- timeline-first
+- evidence-aware
+- audit-friendly
+- precise and professional
+- serious enterprise software
+
+Avoid:
+- flashy AI aesthetics
+- overly abstract futuristic visuals
+- consumer health design language
+- excessive empty space
+- decorative data art
+- layouts that look like a generic analytics dashboard
+
+Use:
+- restrained color palette
+- strong typography hierarchy
+- precise timeline design
+- clean table design
+- compact but readable density
+- clear branching/compare visuals
+- subtle warnings and evidence states
+- progressive disclosure for complex trajectory inspection
+
+Color system:
+- neutral / white / slate base
+- deep blue or teal as primary
+- compare accent for counterfactual branch
+- warning color for uncertainty or weak evidence
+- success color only for clear positive states
+- all colors should be muted and professional
+
+Typography:
+- highly readable labels
+- clear patient summary typography
+- tabular numerals for probabilities / counts / TTE
+- compact chart labels
+- clinical terminology should be readable without visual clutter
+
+==================================================
+GLOBAL INFORMATION ARCHITECTURE
+==================================================
+
+This workspace is a separate top-level tab/workbench from the cohort product.
+
+Within Patient Audit Studio, design the following main areas:
+
+Top-level navigation or internal tabs:
+- Patient Search & Selection
+- Clinical Timeline
+- Future Trajectory Audit
+- Counterfactual Lab
+- Notes / Export
+- Assumptions / Audit
+
+Persistent layout:
+- top header
+- left patient context rail
+- central timeline / simulation canvas
+- right insight and evidence panel
+- optional bottom drawer for rollout tables / source details
+
+==================================================
+ENTRY MODES
+==================================================
+
+The workspace must support TWO main ways of retrieving a patient:
+
+1. Search the full dataset
+- search by MRN
+- search by patient ID
+- optional fuzzy demographic search
+- optional recent patients / bookmarked patients
+
+2. Open from a cohort built in Bench 1
+- select a source cohort from the cohort workspace
+- view a list of patients from that cohort
+- apply filters within the cohort
+- open one patient into Patient Audit Studio
+
+When opened from a cohort, preserve cohort context:
+- source cohort name
+- scenario name
+- threshold strategy
+- target condition
+- endpoint context
+- reason this patient was surfaced
+
+==================================================
+PATIENT SEARCH & SELECTION PAGE
+==================================================
+
+This is the landing page of the workspace.
+
+Layout:
+Left half: global patient search
+Right half: cohort-derived patient list
+
+LEFT PANEL: Global Search
+- large MRN / patient ID search bar
+- advanced search options
+- recent patients
+- bookmarked patients
+- quick-search chips
+- optional filters:
+  - age range
+  - sex
+  - target condition
+  - site
+  - has forecast available
+  - high-risk patients only
+
+RIGHT PANEL: From Cohort
+- select cohort from Bench 1
+- filter patients within that cohort by:
+  - risk score
+  - subgroup
+  - site
+  - target condition
+  - uncertainty
+  - predicted event
+  - predicted time-to-event
+- sortable table
+
+Table columns:
+- MRN / patient ID
+- age
+- sex
+- cohort tags
+- current risk score
+- top predicted event
+- median predicted TTE
+- uncertainty
+- source cohort / scenario
+
+Quick actions:
+- Open patient
+- Bookmark
+- Queue for review
+- Compare later
+- Export shortlist
+
+==================================================
+GLOBAL PATIENT WORKSPACE LAYOUT
+==================================================
+
+Once a patient is selected, the core workspace should use a 3-column desktop layout.
+
+LEFT COLUMN: Patient Context Rail
+Persistent summary rail containing:
+- patient ID / MRN
+- age
+- sex
+- race/ethnicity
+- site / source
+- follow-up length
+- cohort membership tags
+- risk tags
+- major diagnoses
+- major medications
+- recent utilization summary
+- current target condition / horizon
+- bookmark / notes / export
+
+CENTER COLUMN: Main Canvas
+This is the main working area and changes by tab.
+It must support:
+- historical timeline
+- future simulated branches
+- comparison views
+- rollout inspection
+
+RIGHT COLUMN: Insight + Evidence Panel
+Context-sensitive cards showing:
+- top predicted future conditions
+- TTE summaries
+- event probabilities
+- uncertainty labels
+- pathway clusters
+- explanation cards
+- note/source evidence excerpts
+- mutation summary in counterfactual mode
+
+BOTTOM DRAWER (optional but important)
+For:
+- rollout list
+- full trajectory table
+- source evidence
+- note excerpts
+- raw token / expert mode
+- audit logs
+
+==================================================
+CLINICAL TIMELINE TAB
+==================================================
+
+Purpose:
+Orient the user to the patient’s real observed medical history.
+
+This tab should answer:
+- what happened to the patient historically?
+- what are the major diagnoses / treatments / events?
+- where does the model start forecasting?
+- what clinical context may explain future risk?
+
+Top summary strip:
+- patient summary
+- cohort provenance
+- forecast anchor date
+- target condition
+- model version
+- data recency
+
+Main timeline:
+Use a zoomable longitudinal timeline with lanes such as:
+- diagnoses
+- medications
+- labs
+- procedures
+- admissions / encounters
+- imaging / pathology
+- note-derived phenotypes
+- utilization markers
+
+Important interactions:
+- zoom in / out
+- collapse / expand lanes
+- click event to open evidence drawer
+- set forecast anchor point from selected event
+- highlight period around recent clinical changes
+
+Supporting cards:
+- demographic summary
+- comorbidity profile
+- recent utilization
+- “why patient is high risk” summary
+- data completeness / missingness
+
+Design note:
+Do NOT make the primary view feel like raw token browsing.
+The primary view should be clinically interpretable.
+Raw token view can exist only in an advanced mode.
+
+==================================================
+FUTURE TRAJECTORY AUDIT TAB
+==================================================
+
+Purpose:
+Audit multiple plausible future trajectories generated by the patient trajectory model.
+
+Mental model:
+one patient → many plausible futures
+
+This tab should have TWO synchronized layers:
+
+LAYER A: FUTURE RISK SUMMARY
+Show ranked future condition cards summarizing what may happen to this patient.
+
+For each target condition card, show:
+- condition name
+- predicted incidence probability by selected horizon
+- median TTE among positive rollouts
+- number of positive rollouts / total rollouts
+- uncertainty label
+- severity/stage indicator if available
+- open positive trajectories button
+
+Examples:
+- Incident lung cancer within 3 years
+- Advanced-stage pancreatic disease
+- ICU admission
+- recurrent hospitalization
+- major adverse event
+
+Allow controls for:
+- target condition selector
+- horizon selector
+- number of rollouts
+- confidence / uncertainty filter
+- event type filter
+- sort by risk / TTE / uncertainty
+
+LAYER B: TRAJECTORY EXPLORER
+Allow direct auditing of the simulated futures.
+
+Design three coordinated panes:
+
+1. Rollout Distribution Panel
+- histogram or density of TTE
+- count of positive vs negative rollouts
+- pathway cluster summary
+- severity filter
+- event filter
+
+2. Rollout List
+Sortable table with columns:
+- rollout ID
+- target event present? yes/no
+- TTE
+- cluster label
+- key precursor events
+- confidence / weight / uncertainty
+- open rollout
+
+3. Expanded Rollout Viewer
+When a rollout is selected:
+- show full simulated future timeline
+- highlight where target event appears
+- highlight precursor events leading to it
+- align observed history above simulated future
+- show relative time from anchor point
+- show branch-specific summary
+
+Progressive disclosure:
+Default view should summarize.
+Detailed rollout inspection should happen only when the user drills down.
+
+==================================================
+FULL POSITIVE TRAJECTORY AUDIT
+==================================================
+
+The interface must support direct auditing of all simulated trajectories that emit a chosen target condition.
+
+Implement this by:
+- clicking a target condition card
+- filtering to only positive rollouts
+- grouping positive rollouts by cluster or pathway
+- showing representative trajectories first
+- allowing “see all trajectories”
+- enabling full detailed view of one trajectory at a time
+
+For full rollout detail view, include:
+- simulated event sequence
+- predicted timestamps / relative months
+- precursor events emphasized
+- target event highlighted
+- confidence or uncertainty note
+- export / snapshot action
+
+==================================================
+COUNTERFACTUAL LAB TAB
+==================================================
+
+Purpose:
+Let the user modify a patient trajectory and simulate outcomes from the mutated point onward.
+
+The user should be able to start from:
+- the real observed patient history
+- a selected simulated future trajectory
+- an imaginary manually constructed trajectory
+
+The user can then mutate the trajectory from a chosen point.
+
+The UI should prioritize CLINICAL EDIT MODE, not raw token editing.
+
+Two editing modes:
+1. Clinical Edit Mode (default)
+2. Token Edit Mode (advanced / expert only)
+
+==================================================
+COUNTERFACTUAL LAB LAYOUT
+==================================================
+
+Use a split comparison workspace with synchronized panels.
+
+LEFT PANEL: Reference Trajectory
+This can be:
+- observed history only
+- observed history + selected rollout
+- manually selected reference scenario
+
+RIGHT PANEL: Mutated Trajectory
+User edits from a chosen mutation point:
+- add event
+- remove event
+- replace event
+- change timing
+- change recurrence count
+- swap medication or class
+- add lab abnormality
+- add imaging finding
+- add diagnosis / procedure / hospitalization
+
+Above both panels:
+- anchor point selector
+- mutation start point selector
+- scenario label
+- run simulation button
+- reset / duplicate scenario
+
+Below both panels:
+- shared outcome comparison area
+- same visual language as Future Trajectory Audit, but comparative
+
+==================================================
+COUNTERFACTUAL RESULTS
+==================================================
+
+Counterfactual results should be presented using the SAME result grammar as Future Trajectory Audit, but as before-vs-after comparison.
+
+Top summary strip:
+- target event probability: reference vs mutated
+- median TTE: reference vs mutated
+- delta in probability
+- delta in TTE
+- newly elevated risks
+- risks reduced after mutation
+
+Middle visualizations:
+- paired bars for top event probabilities
+- paired TTE distribution plots
+- positive rollout counts
+- pathway cluster shift visualization
+- changed-risk ranking
+
+Bottom explorer tabs:
+- Changed outcomes
+- Representative rollouts
+- All positive rollouts
+- Full trajectory comparison
+
+The user should be able to inspect:
+- how the mutation changed simulated outcomes
+- which target conditions became more likely
+- which became less likely
+- whether the pathway structure changed
+- whether time-to-event shifted
+
+==================================================
+CLINICAL EDIT MODE
+==================================================
+
+This is the default counterfactual editing mode.
+
+Users should edit clinically meaningful events, not raw model tokens.
+
+Supported edit actions:
+- add diagnosis
+- remove diagnosis
+- add medication
+- discontinue medication
+- switch medication class
+- add abnormal lab
+- normalize lab
+- add procedure
+- add hospitalization / ICU stay
+- add imaging finding
+- add biopsy or pathology result
+- shift event timing
+- duplicate recurring event
+
+The UI should use:
+- event chips
+- structured event cards
+- date/time controls
+- relative timing controls
+- inline validation
+- warnings for unstable or unrealistic edits
+
+==================================================
+TOKEN EDIT MODE
+==================================================
+
+Advanced mode for expert/research users.
+
+This mode should allow:
+- direct token editing
+- token insertion / deletion / replacement
+- raw token diff view
+- unsupported token warning
+- instability or interpretability warning
+
+This should be visually separated from clinical edit mode and clearly labeled as expert-only.
+
+==================================================
+INTERTWINED DESIGN BETWEEN FUTURE AUDIT AND COUNTERFACTUAL
+==================================================
+
+These two tabs should share the same visual grammar.
+
+Shared concepts:
+- historical anchor timeline
+- future branches
+- future condition summary cards
+- TTE distributions
+- rollout lists
+- pathway clusters
+- detailed trajectory inspector
+
+Difference:
+- Future Trajectory Audit = single future projection workspace
+- Counterfactual Lab = side-by-side branch comparison workspace
+
+This should make the product feel coherent and teach the user one consistent mental model.
+
+==================================================
+PATHWAY CLUSTERING / REPRESENTATIVE FUTURES
+==================================================
+
+The interface should not only show raw rollout lists.
+It should also support representative futures.
+
+Create a cluster-based view such as:
+- stable future / low-event pathway
+- gradual deterioration pathway
+- acute event pathway
+- diagnostic escalation pathway
+- therapy-complication pathway
+
+For each cluster show:
+- cluster label
+- prevalence among rollouts
+- most common target event
+- median TTE
+- representative trajectory preview
+- open cluster action
+
+==================================================
+RIGHT-SIDE EVIDENCE DRAWER
+==================================================
+
+A persistent detail drawer should support:
+- event details
+- note excerpts
+- source evidence
+- phenotype provenance
+- rollout metadata
+- cluster explanation
+- confidence notes
+- model version / simulation metadata
+
+This drawer should be reusable across:
+- historical timeline events
+- simulated future events
+- counterfactual edits
+- endpoint or event cards
+
+==================================================
+PATIENT-COHORT CONTEXT LINKING
+==================================================
+
+If the patient is opened from Bench 1, show a provenance ribbon:
+
+- Opened from cohort: [cohort name]
+- Scenario: [scenario name]
+- Threshold strategy: [strategy]
+- Target condition: [condition]
+- Endpoint context: [endpoint]
+- Reason surfaced: [high risk / representative / subgroup / unusual pathway / etc.]
+
+This should remain visible in the workspace so the user understands why this patient is being audited.
+
+==================================================
+KEY VISUALIZATIONS
+==================================================
+
+Preferred visuals:
+- longitudinal clinical timeline
+- future branch timeline
+- paired branch comparison
+- ranked condition-risk bars
+- TTE histograms / densities
+- rollout count distributions
+- cluster cards
+- compact pathway maps
+- sortable rollout tables
+- event diff panels
+- in-cell bars in tables
+
+Avoid:
+- pie charts
+- decorative Sankey unless extremely restrained and clear
+- abstract AI graphics
+- cluttered network diagrams
+- 3D charts
+- excessive animation
+
+All charts should support:
+- hover detail
+- exact values
+- export
+- legend clarity
+- time horizon labels
+- confidence / uncertainty explanation where relevant
+
+==================================================
+TABLE DESIGN
+==================================================
+
+Design tables for:
+- cohort-derived patient selection
+- rollout list
+- positive-rollout list
+- cluster summaries
+- event comparisons
+- counterfactual outcome differences
+- audit logs
+
+Use:
+- sticky headers
+- compact rows
+- sortable columns
+- row selection
+- expandable detail rows
+- numeric alignment
+- subtle dividers
+- row highlighting tied to timeline selection
+
+==================================================
+INTERACTION RULES
+==================================================
+
+Important interactions:
+- searching by MRN opens patient
+- choosing a patient from cohort list preserves provenance
+- clicking a condition card filters positive rollouts
+- clicking a rollout opens full future trajectory
+- clicking an event opens source evidence drawer
+- selecting anchor point updates simulation context
+- editing a trajectory enables re-simulation
+- switching between reference and mutated branches updates comparisons
+- bookmarking a patient preserves context
+- exporting a patient audit snapshot captures key results
+
+Need clear microcopy:
+- plain-language explanation of model outputs
+- uncertainty labels
+- “simulated future” wording
+- “counterfactual scenario” wording
+- no overclaiming
+- strong audit-oriented language
+
+==================================================
+STATES TO DESIGN
+==================================================
+
+Design all major states:
+1. empty patient search state
+2. patient found / loaded state
+3. patient not found state
+4. loading / simulating state
+5. sparse-history patient state
+6. no forecast available state
+7. high-uncertainty simulation state
+8. counterfactual edit pending state
+9. side-by-side compare state
+10. export / presentation-ready state
+
+==================================================
+COMPONENTS TO DESIGN
+==================================================
+
+Create reusable components for:
+- MRN search bar
+- patient result row
+- cohort-derived patient selector
+- patient context rail
+- provenance ribbon
+- clinical timeline lane
+- forecast anchor marker
+- future condition card
+- TTE metric card
+- rollout list row
+- rollout cluster card
+- detailed trajectory viewer
+- simulated future branch panel
+- mutation editor card
+- event chip
+- clinical event editor
+- token diff viewer
+- compare outcome card
+- evidence drawer
+- audit note block
+- export summary panel
+
+==================================================
+PLACEHOLDER CONTENT STYLE
+==================================================
+
+Use realistic placeholder content such as:
+- incident lung cancer within 3 years
+- advanced pancreatic disease within 24 months
+- repeated hospitalization
+- abnormal lab pattern
+- recent CT finding
+- metformin initiation
+- smoking-related diagnosis history
+- biopsy result
+- ICU admission
+- top 10% predicted future risk
+- median TTE 14 months
+- 184 / 1500 positive rollouts
+
+Use realistic clinical language, not marketing language.
+
+==================================================
+OUTPUTS REQUIRED
+==================================================
+
+Generate:
+1. information architecture for Patient Audit Studio
+2. detailed user flow
+3. annotated wireframes
+4. high-fidelity desktop mockups
+5. design system guidance for this workspace
+6. component inventory
+7. visualization specs
+8. interaction notes
+9. sample realistic placeholder data
+10. side-by-side counterfactual comparison states
+11. presentation-ready polished UI states
+
+==================================================
+QUALITY BAR
+==================================================
+
+The final design should look like a real enterprise-grade clinical auditing and simulation workspace.
+
+It should feel useful for:
+- expert chart review
+- patient-level model auditing
+- trajectory inspection
+- counterfactual scenario analysis
+- trial-related patient review
+
+It should balance:
+- clinical readability
+- modeling sophistication
+- auditability
+- clarity of future-risk presentation
+- coherent branching/counterfactual UX
+
+The final product should feel like:
+patient chart review
++ future trajectory explorer
++ counterfactual simulation lab
+in one elegant professional desktop workbench.
+
+Art direction:
+Make this workspace feel like a premium clinical audit console. It should be serious, timeline-centric, visually restrained, and highly interpretable. The historical timeline should feel familiar to clinicians; the future simulation views should feel rigorous and inspectable, not magical. Counterfactual comparison should be elegant and clear, with strong before-vs-after visual grammar.
+
+Design this as a modular desktop React workspace with reusable timeline, drawer, table, branch-comparison, and event-card components. Future Trajectory Audit and Counterfactual Lab should share a common visual grammar so engineering can reuse branch viewers, rollout lists, and outcome summary components across both modes.

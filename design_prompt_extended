@@ -1,0 +1,1013 @@
+Design a professional desktop web application for an enterprise clinical research product called:
+
+TRIAL ENRICHMENT WORKSPACE
+
+This is a web-based study design, cohort enrichment, and feasibility platform for clinical trial specialists, translational researchers, medical directors, clinical operations teams, biostatisticians, and sponsor-side strategy teams.
+
+This is NOT a mobile app.
+This is NOT a patient-facing app.
+This should look like serious enterprise software used in clinical development, translational medicine, and protocol planning.
+
+The product should feel like:
+- premium B2B SaaS
+- medically credible
+- visually elegant but restrained
+- highly legible
+- suitable for internal sponsor review, CRO collaboration, governance meetings, and protocol planning discussions
+
+The interface should combine:
+1. study intent authoring
+2. cohort construction
+3. model-based enrichment
+4. endpoint selection
+5. feasibility analytics
+6. representativeness review
+7. scenario comparison
+8. auditability / assumptions review
+
+==================================================
+CORE PRODUCT CONCEPT
+==================================================
+
+This product is not just a cohort discovery dashboard.
+
+It is an AGENT-ASSISTED STUDY DESIGN WORKSPACE.
+
+The platform helps users go from:
+natural-language study intent
+→ agent-interpreted study definition
+→ structured cohort logic
+→ model-based enrichment
+→ endpoint selection
+→ feasibility / representativeness / accrual tradeoff analysis
+
+The UI should clearly separate three concepts:
+
+1. ELIGIBILITY
+Who is clinically appropriate for the study?
+
+2. ENRICHMENT
+Among eligible patients, who is most likely to make the trial informative?
+
+3. ENDPOINT
+What outcome will determine whether the study succeeds?
+
+These should never be visually conflated.
+
+==================================================
+DESIGN PRINCIPLES
+==================================================
+
+The product must feel:
+- trustworthy
+- rigorous
+- explainable
+- comparison-driven
+- decision-ready
+- not hype-driven
+
+Avoid:
+- flashy startup AI aesthetics
+- neon gradients
+- overly playful visuals
+- consumer health design language
+- decorative “futuristic” UI elements
+- overuse of cards with excessive empty space
+- dashboards that feel generic or BI-like
+
+Use:
+- clean desktop layout
+- strong information hierarchy
+- restrained color palette
+- precise charts
+- dense but readable data presentation
+- excellent table design
+- subtle enterprise polish
+- structured panels and workspaces
+
+Visual tone:
+- white / off-white / cool-gray canvas
+- slate / gray text hierarchy
+- one strong primary accent color (deep blue or deep teal)
+- one comparison accent
+- one warning color
+- one success color
+- subtle shadows and borders
+- moderate corner radius
+- crisp separators
+- tabular numerals for metrics
+
+The UI should feel believable to:
+- medical directors
+- clinical trial strategists
+- biostatistics collaborators
+- translational scientists
+- protocol designers
+- sponsor-side review teams
+
+==================================================
+PRIMARY USER GOALS
+==================================================
+
+The app should help users answer:
+
+- What study am I trying to design?
+- What population is clinically appropriate?
+- Can I express that study intent in natural language and convert it into executable protocol logic?
+- Should the cohort be defined by explicit rules, future risk, or both?
+- What happens if I enrich the cohort at different thresholds?
+- Does the enriched cohort improve event density enough to matter?
+- Is the resulting cohort still large enough?
+- Will it accrue in time?
+- Is it becoming too narrow or unrepresentative?
+- What endpoint should I use?
+- Is the endpoint measurable, clinically meaningful, and practical?
+- Which tradeoffs are worth it?
+
+==================================================
+GLOBAL INFORMATION ARCHITECTURE
+==================================================
+
+Design the left navigation as:
+
+- Overview
+- Study Intent
+- Cohort Builder
+    - Prompt Draft
+    - Rules
+    - Future Risk
+    - Hybrid
+- Endpoint Studio
+- Threshold Tuning
+- Cohort Profile
+- Accrual & Sites
+- Representativeness
+- Scenario Comparison
+- Assumptions & Audit
+
+Persistent top header:
+- Product name: Trial Enrichment Workspace
+- Study selector
+- Version / scenario selector
+- Save state
+- Run analysis button
+- Export / share
+- Notifications / warnings
+- User avatar
+
+Main content:
+- wide desktop workspace
+- modular multi-panel layout
+- supports filters, side drawers, compare mode, pinned cards, expandable visualizations
+
+Right-side drawer:
+- details / assumptions / metric definitions / provenance / model notes / selected item inspector
+
+==================================================
+HIGH-LEVEL PRODUCT FLOW
+==================================================
+
+The product should support this workflow:
+
+STEP 1
+User describes study intent in natural language
+
+STEP 2
+Agent interprets the intent into structured study components:
+- objective
+- disease / condition of interest
+- base population
+- exclusions
+- enrichment strategy
+- prediction horizon
+- candidate endpoints
+- ambiguities / assumptions
+
+STEP 3
+User reviews and edits the structured draft through dedicated tabs:
+- Rules
+- Future Risk
+- Hybrid
+- Endpoint Studio
+
+STEP 4
+The product evaluates consequences:
+- cohort size
+- event rate uplift
+- accrual feasibility
+- endpoint feasibility
+- subgroup retention
+- generalizability drift
+
+STEP 5
+User compares scenarios and exports design rationale
+
+==================================================
+OVERVIEW PAGE
+==================================================
+
+Create a polished Overview page that summarizes the current study design.
+
+Top study summary strip:
+- study title
+- objective
+- target condition
+- study type (early diagnosis / prevention / therapeutics / feasibility exploration)
+- selected cohort mode (rules / future risk / hybrid)
+- active risk horizon
+- active endpoint
+- last run timestamp
+- current scenario name
+
+Top KPI row:
+- total candidate N
+- eligible N
+- enriched N
+- event rate baseline
+- event rate enriched
+- uplift %
+- median time to event
+- estimated monthly accrual
+- generalizability score
+- endpoint feasibility score
+
+Main layout:
+Left: study definition snapshot
+Center: key tradeoff visualization
+Right: endpoint + accrual summary
+
+Lower section:
+- eligibility funnel
+- threshold summary
+- cohort composition highlights
+- top risks / warnings / caveats
+- recommended next actions
+
+This page should feel like a sponsor-ready executive workspace, not a shallow homepage.
+
+==================================================
+STUDY INTENT PAGE
+==================================================
+
+This is the conceptual starting point.
+
+Purpose:
+Let the user define study intent in natural language and see how the system interprets it.
+
+Layout:
+Left column: prompt composition
+Center column: agent interpretation
+Right column: structured draft preview
+
+LEFT COLUMN: Prompt Composer
+- large natural-language input area
+- examples for:
+  - early diagnosis
+  - prevention
+  - therapeutics
+  - feasibility exploration
+- quick-start chips:
+  - adults without prior disease
+  - high future risk cohort
+  - prevention trial
+  - enriched screening population
+  - broad base cohort + risk ranking
+- optional structured helper fields:
+  - target disease
+  - horizon
+  - broad population
+  - exclusions
+  - objective
+  - endpoint preference
+
+CENTER COLUMN: Agent Interpretation
+Display editable interpreted sections:
+- study objective
+- target condition
+- intended population
+- exclusions
+- enrichment intent
+- forecast horizon
+- candidate endpoints
+- unresolved ambiguities
+- assumptions
+
+Each item should show:
+- confidence
+- editable text
+- “accept / modify” interaction
+- highlighted ambiguous phrases from the original prompt
+
+RIGHT COLUMN: Structured Draft Preview
+Show machine-translated study draft as structured objects:
+- inclusion criteria draft
+- exclusion criteria draft
+- future-risk rule draft
+- endpoint suggestions
+- warnings about missing information
+- estimated candidate population preview
+
+This page should make the agent feel useful but reviewable.
+The agent is drafting, not silently deciding.
+
+==================================================
+COHORT BUILDER: PROMPT DRAFT TAB
+==================================================
+
+This tab is where users refine the agent-drafted study definition.
+
+It should show:
+- original user prompt
+- parsed study intent
+- editable structured sections
+- side-by-side natural language and structured logic
+
+Interactions:
+- revise prompt
+- regenerate draft
+- edit only one section
+- pin certain sections so they do not change
+- convert draft into rules
+- convert draft into hybrid mode
+- promote a suggested endpoint into Endpoint Studio
+
+==================================================
+COHORT BUILDER: RULES TAB
+==================================================
+
+This is the classic protocol-rule builder.
+
+Layout:
+Left panel: rule library / data domains
+Center: rule-building canvas
+Right: live impact summary
+
+Rule library categories:
+- demographics
+- encounter history
+- diagnoses
+- procedures
+- medications
+- labs / biomarkers
+- note-derived phenotypes
+- prior cancer history
+- comorbidities
+- temporal constraints
+- utilization / follow-up sufficiency
+- exclusion safety factors
+
+Center canvas:
+- separate Inclusion Criteria and Exclusion Criteria sections
+- visual logic groups with AND / OR nesting
+- compact logic cards
+- editable parameters
+- temporal qualifiers
+- lookback periods
+- repeat count requirements
+- confidence / computability indicator
+- phenotype source label
+- estimated attrition
+
+Each rule card includes:
+- title
+- human-readable description
+- source data type
+- time window
+- editable threshold / operator
+- estimated N impact
+- missingness / ambiguity label
+- comments / note
+
+Right-side live summary:
+- initial N
+- N after each rule
+- top exclusions by impact
+- data missingness
+- attrition waterfall
+- simplified eligibility funnel
+
+This page should feel powerful, dense, and protocol-centric.
+
+==================================================
+COHORT BUILDER: FUTURE RISK TAB
+==================================================
+
+This is a key differentiator.
+
+This page enables model-based cohort selection using future risk, rather than only static criteria.
+
+The system assumes that patients can be scored offline using a patient trajectory prediction model.
+
+Design the page around this concept:
+Patients are scored for predicted future incidence of a target condition over a chosen time horizon.
+Scoring may come from:
+- direct risk prediction
+- multiple generated future trajectory rollouts
+- composite enrichment score
+
+The user-facing language should NOT mention “medical tokens” as the main framing.
+Instead use:
+- predicted incidence probability
+- predicted time to event
+- future risk score
+- uncertainty across projected futures
+- predicted outcome-specific enrichment score
+
+Layout:
+Left panel: enrichment controls
+Center: risk distribution and tradeoff charts
+Right panel: strategy explanation and selected cohort summary
+
+LEFT PANEL CONTROLS
+- target condition selector
+- prediction horizon selector
+- score source selector:
+  - direct risk score
+  - rollout-based projected incidence
+  - combined score
+- threshold selection method:
+  - score threshold
+  - top X%
+  - target enriched N
+  - target uplift
+  - target accrual target
+- optional uncertainty filter
+- optional base eligibility guardrails
+- optional minimum longitudinal history filter
+- optional exclude prevalent disease switch
+
+CENTER VISUALS
+1. Risk distribution histogram
+2. Threshold vs enriched cohort size
+3. Threshold vs event rate uplift
+4. Threshold vs accrual estimate
+5. Threshold vs representativeness drift
+6. Optional uncertainty distribution
+
+RIGHT PANEL
+- current enrichment strategy sentence
+- selected target condition
+- horizon
+- scoring method
+- model version
+- patients scored offline
+- current threshold
+- expected enriched N
+- estimated event rate
+- median time to event
+- main warnings
+- top distinguishing characteristics of selected patients
+
+This page should make model-based enrichment feel native, serious, and legible.
+
+==================================================
+COHORT BUILDER: HYBRID TAB
+==================================================
+
+This is likely the default real-world mode.
+
+Purpose:
+Combine rule-based eligibility with future-risk-based enrichment.
+
+The page should visually show the layered logic:
+
+STEP 1
+Base clinical eligibility
+
+STEP 2
+Exclusions / protocol constraints
+
+STEP 3
+Future-risk enrichment within the eligible set
+
+Use a vertical staged layout:
+- base cohort
+- protocol eligible cohort
+- enriched protocol cohort
+
+Show how many patients remain after each layer.
+
+Design elements:
+- staged cohort funnel
+- toggle between “rules first” and “enrichment first” for scenario testing
+- editable sequencing
+- effect of broadening or narrowing base rules before enrichment
+- compare hybrid strategy against pure rules or pure future-risk strategies
+
+This page should communicate that enrichment is not replacing protocol logic; it is refining it.
+
+==================================================
+THRESHOLD TUNING PAGE
+==================================================
+
+This page is the tradeoff engine of the product.
+
+Make this page visually central and analytically strong.
+
+Top controls:
+- threshold slider
+- top-percentile selector
+- horizon selector
+- target endpoint selector
+- subgroup filter
+- compare scenario toggle
+
+Main charts:
+1. threshold vs eligible N
+2. threshold vs event rate
+3. threshold vs uplift %
+4. threshold vs estimated time to accrual
+5. threshold vs subgroup retention
+6. threshold vs generalizability drift
+
+Do NOT overload one chart.
+Use linked coordinated visualizations.
+
+Add:
+- pinned threshold markers
+- compare threshold A vs B
+- recommendation box
+- warning box when threshold is too restrictive
+- note when uplift gains flatten out
+- alert when subgroup diversity drops sharply
+
+This page must make the tradeoff obvious:
+higher threshold may improve event density,
+but reduce N, worsen accrual, and narrow representativeness.
+
+==================================================
+ENDPOINT STUDIO
+==================================================
+
+This is a first-class page, not just a set of cards hidden elsewhere.
+
+Purpose:
+Define, review, compare, and recommend endpoints.
+
+The page should support BOTH:
+1. user-defined endpoints
+2. machine-recommended endpoints
+
+Layout:
+Top strip:
+- active study objective
+- target condition
+- study type
+- current cohort mode
+- selected horizon
+- endpoint search / add button
+
+Upper left: endpoint intent prompt
+Prompt field:
+“What is the trial trying to show?”
+“What outcome matters clinically?”
+“How soon do you need readout?”
+This can influence smart recommendations.
+
+Upper center: recommended endpoint cards
+Upper right: custom endpoint builder
+
+Lower half: comparison table + detail panel
+
+RECOMMENDED ENDPOINT CARDS
+Rank candidate endpoints based on:
+- clinical alignment
+- estimated event rate
+- time to readout
+- data completeness
+- ascertainment confidence
+- enrichment sensitivity
+- operational practicality
+
+Examples for early diagnosis / prevention:
+- incident diagnosis within X years
+- advanced-stage disease incidence
+- late-stage incidence
+- time to confirmed diagnosis
+- interval cancer rate
+- diagnostic workup burden
+- cancer-specific mortality
+- false-positive workup burden
+
+Each recommended card should show:
+- endpoint name
+- primary / secondary / exploratory suggestion
+- why recommended
+- estimated event rate
+- expected follow-up burden
+- data quality label
+- feasibility label
+- key caveat
+
+CUSTOM ENDPOINT BUILDER
+Allow users to define:
+- endpoint name
+- endpoint role
+- clinical interpretation
+- phenotype logic
+- incidence / time-to-event framing
+- horizon
+- censoring logic
+- competing-risk settings
+- ascertainment source
+- structured data vs note-derived source
+- confidence note
+
+COMPARISON TABLE
+Columns:
+- endpoint
+- type
+- event rate
+- median time to readout
+- enriched uplift
+- sample size implication
+- ascertainment confidence
+- missingness
+- operational practicality
+- recommended role
+- notes
+
+DETAIL PANEL
+Show:
+- definition
+- rationale
+- how endpoint is computed
+- why recommended
+- caveats
+- whether enrichment helps this endpoint meaningfully
+
+This page should make endpoints explicit, editable, and decision-ready.
+
+==================================================
+COHORT PROFILE PAGE
+==================================================
+
+Purpose:
+Describe who the selected patients actually are.
+
+Sections:
+- demographics
+- clinical profile
+- disease burden
+- utilization profile
+- longitudinal history sufficiency
+- data completeness
+- site / geography composition
+- model-score composition
+
+Visualizations:
+- age histogram
+- sex distribution
+- race/ethnicity stacked bars
+- comorbidity heatmap
+- top diagnoses / meds / labs table
+- follow-up length histogram
+- site concentration chart
+- score distribution
+- phenotype prevalence panels
+
+Must support:
+- baseline vs eligible vs enriched comparison
+- subgroup filtering
+- exact tooltips
+- uncertainty / missingness labels
+
+This page should feel like a clinical portrait plus operational portrait of the cohort.
+
+==================================================
+EVENT-RATE UPLIFT COMPONENT
+==================================================
+
+This should appear on Overview, Threshold Tuning, and Scenario Comparison.
+
+Show:
+- baseline event rate
+- eligible-cohort event rate
+- enriched event rate
+- absolute uplift
+- relative uplift
+- event yield per 100 or 1000 screened patients
+- shift in time-to-event
+
+Visuals:
+- paired bars
+- uplift chips
+- simple cumulative-incidence style curve if clean
+- scenario annotation text
+
+Example annotation:
+“At the current threshold, event density increases by X% while retaining Y patients and extending estimated accrual time by Z months.”
+
+Keep this visualization sharp and clean.
+
+==================================================
+ACCRUAL & SITES PAGE
+==================================================
+
+Purpose:
+Can this study enroll?
+
+Show:
+- estimated monthly accrual
+- time to enroll target N
+- number of contributing sites
+- site concentration risk
+- screen-fail burden
+- geographic distribution
+- operational fragility
+
+Visualizations:
+- accrual curve
+- top sites ranked bars
+- map or region grid
+- site concentration chart
+- waterfall of screen-failure burden
+- contribution distribution by site
+
+Need clear warnings when:
+- enriched cohort is too dependent on a few sites
+- accrual becomes unrealistic
+- eligible N exists but operationally weak
+
+==================================================
+REPRESENTATIVENESS PAGE
+==================================================
+
+Purpose:
+Show how enrichment changes who is included.
+
+This is a serious governance-facing page.
+
+Sections:
+1. subgroup composition change
+2. retention by subgroup
+3. drift from broad eligible cohort
+4. diversity review
+5. transportability / generalizability warnings
+
+Metrics:
+- subgroup proportion before vs after enrichment
+- retention rate by subgroup
+- drift score
+- underrepresented subgroup warning
+- comorbidity narrowing
+- site/geography narrowing
+- score concentration
+
+Visuals:
+- slope charts
+- mirrored bars
+- subgroup retention heatmap
+- drift metric cards
+- warning callouts
+- interpretation panel in plain language
+
+The page should feel calm, audit-friendly, and clear.
+
+==================================================
+SCENARIO COMPARISON PAGE
+==================================================
+
+This is for decision meetings.
+
+Allow comparison of:
+- baseline population
+- rules-only cohort
+- future-risk-only cohort
+- hybrid cohort
+- threshold A vs threshold B
+- endpoint option A vs B
+
+Layout:
+- scenario tabs or pinned compare panels
+- side-by-side KPI cards
+- compact comparison matrix
+- mini charts
+- gain / loss / concern column
+- export-ready formatting
+
+Include comparison rows for:
+- eligible N
+- enriched N
+- event rate
+- uplift
+- time to event
+- accrual estimate
+- subgroup drift
+- endpoint feasibility
+- site dependence
+- assumptions
+
+This page should feel meeting-ready and persuasive.
+
+==================================================
+ASSUMPTIONS & AUDIT PAGE
+==================================================
+
+This product must feel auditable.
+
+Show:
+- study version history
+- original NL prompt
+- parsed protocol version
+- risk model version
+- score generation method
+- endpoint definition version
+- data refresh date
+- key assumptions
+- ambiguity flags
+- caveats
+- small-N warnings
+- estimated vs observed label where relevant
+
+This page should feel like the traceability backbone of the product.
+
+==================================================
+CHARTING AND VISUALIZATION RULES
+==================================================
+
+Use visualization types appropriate for clinical analytics and feasibility work.
+
+Preferred charts:
+- funnels
+- line charts
+- histograms
+- stacked bars
+- paired bars
+- slope charts
+- dot plots
+- heatmaps
+- waterfall charts
+- ranked bars
+- compact tabular charts
+- cumulative incidence style curves only if simple and legible
+
+Avoid:
+- pie charts unless trivial
+- radar charts
+- 3D charts
+- chartjunk
+- unnecessary animation
+- overloaded dual axes
+
+Every chart should support:
+- exact values on hover
+- concise interpretation text
+- export affordance
+- legend clarity
+- baseline vs enriched context where relevant
+
+==================================================
+TABLE RULES
+==================================================
+
+Tables are critical in this product.
+
+Design table patterns for:
+- rule lists
+- endpoint comparison
+- subgroup retention
+- site yield
+- assumptions log
+- scenario comparison
+- screen-failure contributors
+
+Use:
+- sticky headers
+- compact row density
+- sortable columns
+- numeric alignment
+- tabular numerals
+- subtle row dividers
+- in-cell bars or mini-sparklines where helpful
+- expandable detail rows
+
+==================================================
+INTERACTION RULES
+==================================================
+
+Important interactions:
+- NL prompt updates interpreted study definition
+- selecting “accept interpretation” converts to structured draft
+- adding rules changes funnel and cohort counts
+- adjusting risk threshold updates linked charts
+- selecting an endpoint updates feasibility summaries
+- switching cohort mode updates core KPIs
+- compare mode pins multiple scenarios
+- clicking any metric opens explanation drawer
+- export review summary / scenario summary
+
+Need strong microcopy:
+- precise but plain-language explanations
+- no AI hype
+- confidence statements
+- “why this is recommended”
+- “what changed”
+- “what tradeoff this introduces”
+
+==================================================
+STATES TO DESIGN
+==================================================
+
+Design all major product states:
+1. ideal populated state
+2. sparse-data state
+3. empty state
+4. loading / recomputation state
+5. ambiguous NL prompt state
+6. low-confidence parsing state
+7. overly restrictive threshold warning
+8. small-N subgroup warning
+9. compare mode
+10. export / presentation-ready state
+
+==================================================
+COMPONENTS TO DESIGN
+==================================================
+
+Please create reusable components for:
+- NL prompt composer
+- agent interpretation card
+- ambiguity tag
+- confidence chip
+- rule card
+- logic group container
+- attrition impact chip
+- risk-threshold slider
+- enrichment strategy card
+- endpoint recommendation card
+- endpoint definition editor
+- KPI card
+- warning banner
+- scenario comparison card
+- audit log entry
+- provenance tag
+- metric definition drawer
+- chart container
+- cohort summary card
+
+==================================================
+PLACEHOLDER CONTENT STYLE
+==================================================
+
+Use realistic placeholder content from clinical trial design contexts.
+Do not use fake marketing jargon.
+Use examples such as:
+- incident lung cancer within 3 years
+- advanced-stage pancreatic cancer incidence
+- adults 50–80 with sufficient longitudinal history
+- no prior diagnosis of target malignancy
+- enrich for top 10% predicted future risk
+- estimated event rate uplift
+- follow-up sufficiency
+- site contribution concentration
+- subgroup retention
+
+==================================================
+OUTPUTS REQUIRED
+==================================================
+
+Generate:
+1. full information architecture
+2. detailed user flow
+3. annotated wireframes
+4. high-fidelity desktop mockups
+5. design system tokens
+6. typography scale
+7. spacing system
+8. component inventory
+9. chart specifications
+10. interaction notes
+11. sample realistic placeholder data
+12. presentation-ready polished UI states
+
+==================================================
+QUALITY BAR
+==================================================
+
+The final design should look like a real enterprise platform used by:
+- sponsor clinical strategy teams
+- translational medicine groups
+- academic trial design teams
+- CRO collaborators
+
+It should balance:
+- scientific seriousness
+- usability
+- visual clarity
+- operational insight
+- model-assisted intelligence
+- auditability
+
+It should feel like:
+natural-language study design
++ protocol logic builder
++ future-risk enrichment console
++ endpoint design workspace
++ feasibility dashboard
+all in one coherent professional desktop product.
+
+Art direction:
+Make this feel like a premium clinical development workspace, not a generic dashboard. The tone should be restrained, precise, executive-ready, and scientifically credible. Prioritize clarity, comparison, and trust. Use elegant enterprise UI patterns, strong table design, and charts that look fit for internal protocol review or sponsor meetings.
+
+Design with reusable componentization in mind. The workspace should be feasible to build as a modern React desktop web app using modular cards, tables, drawers, tabs, chart containers, and scenario state management. Prioritize consistency across Study Intent, Cohort Builder, Future Risk, and Endpoint Studio so the product feels like one coherent system.
